@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estefania Cuervo | Operations &amp; Management Portfolio</title>
+  <meta name="description" content="Personal portfolio of Estefania Cuervo — Applied Economics and Management student at Cornell University's Dyson School, operations leader, and independent producer." />
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F2EFE9;
+      --bg-card: #FFFFFF;
+      --text-primary: #1A232E;
+      --text-secondary: #4A5568;
+      --text-muted: #718096;
+      --accent-primary: #1B365D;
+      --accent-secondary: #A44A3F;
+      --accent-subtle: rgba(27, 54, 93, 0.08);
+      --border-light: #E2DDD5;
+      --shadow-sm: 0 2px 8px rgba(26, 35, 46, 0.04);
+      --shadow-md: 0 8px 24px rgba(26, 35, 46, 0.08);
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --font-serif: Georgia, 'Times New Roman', Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-secondary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 68px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: var(--accent-subtle);
+      color: var(--accent-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #132744;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background-color: var(--bg-card);
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      aspect-ratio: 4 / 4.4;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1B365D 0%, #2C4A73 100%);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      text-align: center;
+      padding: 24px;
+    }
+
+    .photo-fallback span {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .photo-fallback small {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* About Section */
+    .about-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card p {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      line-height: 1.75;
+    }
+
+    /* Experience Section */
+    .experience-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .exp-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exp-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exp-role {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exp-company {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .exp-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-bullets li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--accent-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Education Section */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .edu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .edu-school {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .edu-sub {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    .edu-degree {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .edu-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .edu-badge {
+      background-color: var(--accent-subtle);
+      color: var(--accent-primary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* Skills Tag Grid */
+    .skills-categories {
+      display: grid;
+      gap: 24px;
+    }
+
+    .skill-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-subtle);
+      transform: translateY(-1px);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-copy h2 {
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      font-size: 1.75rem;
+    }
+
+    .contact-copy p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.98rem;
+      max-width: 480px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #FFFFFF;
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background-color: var(--bg-primary);
+      transform: translateY(-2px);
+    }
+
+    .contact-link.outline {
+      background-color: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .contact-link.outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: #FFFFFF;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px 40px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 44px 0 48px;
+        text-align: left;
+      }
+
+      .hero-photo-wrap {
+        order: -1;
+        max-width: 240px;
+        margin: 0;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--border-light);
+        padding: 8px 24px 16px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 10px 0;
+      }
+
+      .about-card {
+        padding: 22px 20px;
+      }
+
+      .exp-item {
+        padding: 20px;
+      }
+
+      .contact-box {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header>
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">Estefania Cuervo</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <span class="hero-eyebrow">Operations Analyst &amp; Management Candidate</span>
+        <h1>Estefania Cuervo</h1>
+        <p class="hero-title">
+          Applied Economics &amp; Management Student at Cornell University&rsquo;s Dyson School &bull; Founder &amp; Production Operations Leader
+        </p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-primary">Explore Experience</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-frame">
+          <img
+            src="profile.jpg"
+            alt="Portrait of Estefania Cuervo"
+            onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
+          />
+          <div class="photo-fallback" id="photoFallback" role="img" aria-label="Estefania Cuervo initials placeholder">
+            <span>EC</span>
+            <small>Estefania Cuervo</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <span class="section-label">Profile</span>
+      <h2>About</h2>
+      <div class="about-card">
+        <p>
+          I am a junior pursuing a Bachelor of Science in Applied Economics and Management at Cornell University&rsquo;s Charles H. Dyson School, bringing analytical training in financial modeling and budgeting together with hands-on leadership in live theatrical production. As the founder of Mania Productions and a former FBLA chapter president, I specialize in translating creative and strategic visions into structured schedules, disciplined budgets, and seamless day-of execution. I am seeking operations analyst and management opportunities where structured problem-solving, cross-functional coordination, and creative adaptability drive measurable impact.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <span class="section-label">Track Record</span>
+      <h2>Experience</h2>
+      <div class="experience-list">
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Founder</div>
+              <div class="exp-company">Mania Productions</div>
+            </div>
+            <span class="exp-date">Apr. 2025 &ndash; Jul. 2026</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Founded and managed an independent production company, overseeing planning, budgeting, and operations.</li>
+            <li>Managed production schedules, vendor payments, and team coordination to support project execution.</li>
+          </ul>
+        </article>
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Intensive Program Scholar</div>
+              <div class="exp-company">Girls Who Invest</div>
+            </div>
+            <span class="exp-date">Dec. 2025 &ndash; Aug. 2026</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Completed a selective online education program focused on the investment industry and financial markets.</li>
+            <li>Developed foundational skills in Excel, financial reporting, financial statement modeling, and accounting through Wall Street Prep.</li>
+          </ul>
+        </article>
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Outreach and Networking Chair</div>
+              <div class="exp-company">Student Managed Investment Fund (SMIF)</div>
+            </div>
+            <span class="exp-date">Aug. 2024 &ndash; May 2026</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Led investor communications and coordinated website development to strengthen fund engagement.</li>
+            <li>Collaborated with executive leadership on strategic outreach and potential partnership development.</li>
+          </ul>
+        </article>
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">President</div>
+              <div class="exp-company">Future Business Leaders of America (FBLA-PBL)</div>
+            </div>
+            <span class="exp-date">Aug. 2024 &ndash; May 2026</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Directed chapter operations, recruitment, and event planning to advance leadership development.</li>
+            <li>Earned 3rd nationally in Foundations of Communication and 5th nationally in Accounting Case Competition.</li>
+          </ul>
+        </article>
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Production Assistant and Sound Designer</div>
+              <div class="exp-company">Take One Acting Studio</div>
+            </div>
+            <span class="exp-date">Mar. 2024 &ndash; Jun. 2024</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Coordinated production licensing, rights, and ticket sales with producers for <em>Real Women Have Curves</em>.</li>
+            <li>Supported production operations and sound design to facilitate overall delivery of the theatrical production.</li>
+          </ul>
+        </article>
+
+        <article class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Counter Server</div>
+              <div class="exp-company">Amazonica, Upper Buena Vista</div>
+            </div>
+            <span class="exp-date">Aug. 2020 &ndash; Jul. 2021</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Delivered customer service in a high-volume environment, efficiently addressing customer needs.</li>
+            <li>Managed concurrent service responsibilities while supporting daily front-of-house operations.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <span class="section-label">Academic Foundation</span>
+      <h2>Education</h2>
+      <div class="edu-grid">
+
+        <article class="edu-card">
+          <div>
+            <div class="edu-school">Cornell University</div>
+            <div class="edu-sub">The Charles H. Dyson School of Applied Economics and Management</div>
+            <div class="edu-degree">Bachelor of Science in Applied Economics and Management</div>
+          </div>
+          <div class="edu-meta">
+            <span>Ithaca, NY</span>
+            <span class="edu-badge">Expected May 2028</span>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div>
+            <div class="edu-school">Miami Dade College</div>
+            <div class="edu-sub">The Honors College</div>
+            <div class="edu-degree">Associate of Arts in Business Administration</div>
+          </div>
+          <div class="edu-meta">
+            <span>May 2026</span>
+            <span class="edu-badge">GPA: 3.93</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <span class="section-label">Capabilities &amp; Credentials</span>
+      <h2>Skills &amp; Certifications</h2>
+      <div class="skills-categories">
+
+        <div>
+          <div class="skill-group-title">Technical &amp; Financial</div>
+          <div class="skills-grid">
+            <span class="skill-tag">Microsoft Excel</span>
+            <span class="skill-tag">Financial Statement Modeling</span>
+            <span class="skill-tag">Financial Reporting</span>
+            <span class="skill-tag">Budgeting</span>
+            <span class="skill-tag">Financial Documentation</span>
+            <span class="skill-tag">Microsoft PowerPoint</span>
+            <span class="skill-tag">Microsoft Word</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-title">Operations &amp; Leadership</div>
+          <div class="skills-grid">
+            <span class="skill-tag">Stage &amp; Production Management</span>
+            <span class="skill-tag">Operations Coordination</span>
+            <span class="skill-tag">Vendor &amp; Budget Administration</span>
+            <span class="skill-tag">Strategic Outreach</span>
+            <span class="skill-tag">Leadership</span>
+            <span class="skill-tag">Presentations</span>
+            <span class="skill-tag">Professional Communication</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-title">Certifications &amp; Languages</div>
+          <div class="skills-grid">
+            <span class="skill-tag">Bloomberg Market Concepts (BMC)</span>
+            <span class="skill-tag">Wharton Online: Foundations of Investment Management</span>
+            <span class="skill-tag">English (Fluent)</span>
+            <span class="skill-tag">Spanish (Fluent)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-box">
+        <div class="contact-copy">
+          <h2>Connect</h2>
+          <p>Open to operations analyst and management opportunities. Reach out directly via email or LinkedIn.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:ec2249@cornell.edu" class="contact-link">
+            <span>&#9993;</span> ec2249@cornell.edu
+          </a>
+          <a href="https://www.linkedin.com/in/estefania-cuervo/" target="_blank" rel="noopener noreferrer" class="contact-link outline">
+            <span>in</span> LinkedIn Profile
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Estefania Cuervo &bull; Ithaca, NY &amp; Miami, FL
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 110;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
